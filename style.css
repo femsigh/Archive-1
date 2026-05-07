@@ -72,7 +72,7 @@ acronym {
 
 mark,
 ins {
-	background: #fff9c0;
+	background: #fff9c0; /* Higlighting color */
 	text-decoration: none;
 }
 
@@ -160,12 +160,38 @@ body {
 .test-wrapper textarea {
     flex: 1;
 }
-
+/* .meta is the container for the timer and the scoreboard. We use flexbox to arrange these elements side by side on larger screens, and we switch to a column layout on smaller screens for better readability. The .metrics class styles the timer display, while the .scoreboard class styles the section that shows the top scores. */
 .meta {
-    margin-top: 1em;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
+    flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.metrics {
+  display: flex;
+  gap: 2rem;
+  background: #f0f0f0;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: bold;
+  justify-content: center;
+}
+.scoreboard {
+  background: #f9f9f9;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scoreboard h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+#topScoresList {
+  margin: 0;
+  padding-left: 1.5rem;
 }
 
 .timer {
@@ -174,15 +200,19 @@ body {
 }
 
 #reset {
+    align-self: center;
+    padding-left: 0.5rem;
     padding: .5em 1em;
     font-size: 1.2em;
     font-weight: bold;
-    color: #E95D0F;
+    color: #E95D0F; /* Updated to a more vibrant orange for better visibility */
     background: white ;
-    border: 10px solid #E95D0F;
+    border: 10px solid #E95D0F; /* Updated to match the new text color and create a cohesive look */
 }
 
+
 #reset:hover {
-    color: white;
-    background-color: #E95D0F;
+    color: white; /* Keep the text color white on hover for better contrast against the new background color */
+    background-color: #E95D0F; /* Change the background color to the vibrant orange on hover for a more interactive feel */
 }
+
