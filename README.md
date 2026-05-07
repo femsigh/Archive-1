@@ -1,16 +1,16 @@
 # Timed Typing Test 
 
 > [**Live Demo**](https://femsigh.github.io/Archive-1/)
+
 ## Project Overview
 
 - **Focus Management & Format the Clock**  
   - The cursor is automatically placed in the textarea on page load and after each reset – no extra click needed.  
   - The pad() helper guarantees that minutes, seconds, and centiseconds always appear as two digits – giving the timer a clean 00:00:00 look.
 
-
 JavaScript concepts: **event handling**, **DOM manipulation**, **timers**, **localStorage persistence**, & **real‑time feedback**.
 
-##  Features
+## Features
 
 ### Core Functionality
 - **Standard Timer** – `MM:SS:cc` format with leading zeros.  
@@ -25,7 +25,7 @@ JavaScript concepts: **event handling**, **DOM manipulation**, **timers**, **loc
   - **Green** – Test completed perfectly  
   - **Grey** – Untouched / reset state  
 
-**Live Performance Metrics**  
+- **Live Performance Metrics**  
   - **WPM** – Words Per Minute (standard formula: `(characters / 5) / (seconds / 60)`)  
   - **Error Counter** – Counts mismatched characters in real time  
 
@@ -35,4 +35,4 @@ JavaScript concepts: **event handling**, **DOM manipulation**, **timers**, **loc
 
 - **Random Text Selection**  
   - Pool of 5+ different paragraphs  
-  - New random text appears on every reset  
+  - New random text appears on every reset
