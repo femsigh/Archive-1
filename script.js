@@ -31,7 +31,9 @@ let currentOriginText = "";
 
 // Add leading zero to numbers 9 or below (purely for aesthetics):
 // FOR FOCUSMANAGEMENT: in resetGame() & init() we call testArea.focus() to ensure that the text area is focused when the game starts or resets, allowing the user to start typing immediately without needing to click on the text area first.
-
+// The pad() function is a simple utility that takes a number and returns a string with a leading zero if the number is less than 10. This is used in the formatTime() function to ensure that minutes, seconds, and centiseconds are always displayed as two digits, which is standard for timers.
+//the dom fully loaded before the script runs, so we can safely access and manipulate DOM elements without worrying about them being undefined. This is crucial for the functionality of the timer and the typing test, as we need to update the display and respond to user input in real-time. 
+// Since i used defer in the script tag, the script will execute after the HTML document has been fully parsed, ensuring that all DOM elements are available for manipulation when the script runs. & when I call focus() on the testArea, it be ready for input. 
 function pad(num) {
   return num < 10 ? "0" + num : num;
 }
@@ -40,17 +42,18 @@ function pad(num) {
 //formatting function to convert hundredths of a second into mm:ss:cc format and update the timer display accordingly.
 // inside formatTime(), we calculate minutes, seconds, and centiseconds from the total hundredths of a second. We then format these values into a string with leading zeros where necessary and return it for display. The updateTimerDisplay() function calls formatTime() and updates the timer display on the page.
 //This ensures the timer always shows two digits for each part, e.g. 00:00:00, 05:03:09, 12:00:00. Without this, you’d see 0:0:0 or 5:3:9
-function formatTime(hundredths) {
-  let mins = Math.floor(hundredths / 6000);
-  let secs = Math.floor((hundredths % 6000) / 100);
-  let cent = hundredths % 100;
-  return `${pad(mins)}:${pad(secs)}:${pad(cent)}`;
+//javacript doesnt have leading zeros, you can use string padding to achieve this. The pad() function checks if the number is less than 10 and adds a leading zero if so. This is used in the formatTime() function to ensure that minutes, seconds, and centiseconds are always displayed as two digits. 
+function formatTime(hundredths) { 
+  let mins = Math.floor(hundredths / 6000); // minutes
+  let secs = Math.floor((hundredths % 6000) / 100); // seconds
+  let cent = hundredths % 100; // centiseconds
+  return `${pad(mins)}:${pad(secs)}:${pad(cent)}`; // mm:ss:cc
 }
 
 function updateTimerDisplay() {
-  timerDisplay.textContent = formatTime(timeHundredths);
+  timerDisplay.textContent = formatTime(timeHundredths); // update the timer display with the formatted time
 }
-
+//hundredths -> mins / secs / cent -> pad() -> formatted string
 // Match the text entered with the provided text on the page:
 
 // Start the timer:
