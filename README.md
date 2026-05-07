@@ -34,5 +34,5 @@ JavaScript concepts: **event handling**, **DOM manipulation**, **timers**, **loc
   - Sorted by highest WPM (and fastest time as tie‑breaker)  
 
 - **Random Text Selection**  
-  - Pool of 5+ different paragraphs  
+  - Pool of 5 different paragraphs  
   - New random text appears on every reset
